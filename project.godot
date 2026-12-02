@@ -10,9 +10,20 @@ config_version=5
 
 [application]
 
-config/name="New Game Project"
-config/features=PackedStringArray("4.6", "Forward Plus")
+config/name="Zombies West"
+run/main_scene="uid://s7en1s75xuf7"
+config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
+
+[display]
+
+window/size/viewport_width=8000
+window/size/viewport_height=6500
+window/stretch/mode="viewport"
+
+[gui]
+
+fonts/dynamic_fonts/use_oversampling=false
 
 [physics]
 
