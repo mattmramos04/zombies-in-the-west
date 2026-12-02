@@ -1,0 +1,97 @@
+[gd_scene format=3 uid="uid://s7en1s75xuf7"]
+
+[ext_resource type="Script" uid="uid://7wf7ev6uxfr4" path="res://Scenes/Main.gd" id="1_oor6l"]
+[ext_resource type="PackedScene" uid="uid://bbofgeyfcjtlg" path="res://Scenes/zombie.tscn" id="2_1hb7a"]
+[ext_resource type="Texture2D" uid="uid://bgv8wcmnhy5ga" path="res://Assets/Background.png" id="3_yqp1w"]
+[ext_resource type="Texture2D" uid="uid://q4wery2oi2m6" path="res://Assets/Cactus_Sprites.png" id="4_0ohif"]
+[ext_resource type="Texture2D" uid="uid://b1gk7blp3pidc" path="res://Assets/Spawn_new.png" id="5_1hb7a"]
+[ext_resource type="Texture2D" uid="uid://h0wlu4t1g8q" path="res://Assets/Sign.png" id="6_1hb7a"]
+[ext_resource type="FontFile" uid="uid://d2cbrqd4r2oo1" path="res://Fonts/DungeonFont.ttf" id="7_yqp1w"]
+
+[node name="Main" type="Node2D" unique_id=1888396042]
+position = Vector2(-34, -34)
+script = ExtResource("1_oor6l")
+zombie_scene = ExtResource("2_1hb7a")
+
+[node name="Background" type="Sprite2D" parent="." unique_id=1702397053]
+position = Vector2(5873, 3279)
+scale = Vector2(19.350008, 10.699999)
+texture = ExtResource("3_yqp1w")
+
+[node name="Sprite2D" type="Sprite2D" parent="Background" unique_id=267125839]
+position = Vector2(34.942318, 36.483353)
+scale = Vector2(1.2721735, 2.7606785)
+texture = ExtResource("4_0ohif")
+
+[node name="Sprite2D2" type="Sprite2D" parent="Background" unique_id=1576285850]
+position = Vector2(-101.16721, -168.11134)
+scale = Vector2(1.3649409, 2.428687)
+texture = ExtResource("4_0ohif")
+
+[node name="Sprite2D3" type="Sprite2D" parent="Background" unique_id=978592698]
+position = Vector2(51.0754, -115.35866)
+scale = Vector2(1.2606907, 2.2508025)
+texture = ExtResource("4_0ohif")
+
+[node name="Sprite2D4" type="Sprite2D" parent="Background" unique_id=1172381487]
+position = Vector2(-34.05684, 6.0747604)
+scale = Vector2(1.4944533, 2.5536754)
+texture = ExtResource("4_0ohif")
+
+[node name="Sprite2D5" type="Sprite2D" parent="Background" unique_id=132051846]
+position = Vector2(40.051647, 216.44862)
+scale = Vector2(1.5348277, 2.108289)
+texture = ExtResource("4_0ohif")
+
+[node name="Sprite2D6" type="Sprite2D" parent="Background" unique_id=675175344]
+position = Vector2(-103.25578, 193.36453)
+scale = Vector2(1.8228878, 1.8830507)
+texture = ExtResource("4_0ohif")
+
+[node name="Sprite2D7" type="Sprite2D" parent="Background" unique_id=1770316651]
+position = Vector2(0.51678467, -174.0187)
+scale = Vector2(1.4514416, 2.5547788)
+texture = ExtResource("4_0ohif")
+
+[node name="Sprite2D8" type="Sprite2D" parent="Background" unique_id=836276112]
+position = Vector2(-112.43573, -49.733658)
+scale = Vector2(1.4103096, 2.705317)
+texture = ExtResource("4_0ohif")
+
+[node name="SpawnZone" type="Sprite2D" parent="Background" unique_id=252629924]
+modulate = Color(1, 1, 1, 0.46666667)
+position = Vector2(-243.11656, 25.931686)
+scale = Vector2(0.95978194, 4.3840046)
+texture = ExtResource("5_1hb7a")
+
+[node name="CurrencySign" type="TextureRect" parent="Background" unique_id=787168197]
+anchors_preset = -1
+anchor_left = 0.002
+anchor_right = 0.19800001
+anchor_bottom = 0.18300001
+offset_left = -310.8123
+offset_top = -307.75705
+offset_right = -310.8123
+offset_bottom = -310.54697
+texture = ExtResource("6_1hb7a")
+expand_mode = 1
+
+[node name="CurrencyLabel" type="Label" parent="Background/CurrencySign" unique_id=870336965]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.149
+anchor_top = 0.008
+anchor_right = 0.86600006
+anchor_bottom = 0.64500004
+offset_left = -0.88158226
+offset_top = 17.928968
+offset_right = -0.8876343
+offset_bottom = 17.925919
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.6116662, 0.23332146, 0.637631, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("7_yqp1w")
+horizontal_alignment = 1
+vertical_alignment = 1

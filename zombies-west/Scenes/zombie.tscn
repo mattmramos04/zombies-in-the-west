@@ -1,32 +1,39 @@
 [gd_scene format=3 uid="uid://bbofgeyfcjtlg"]
 
 [ext_resource type="Script" uid="uid://dbbjgomwpjc4a" path="res://Scenes/Zombie.gd" id="1_n70j1"]
-[ext_resource type="Texture2D" uid="uid://bruplfnfa24aa" path="res://Assets/spritesheet.png" id="2_n70j1"]
+[ext_resource type="Texture2D" uid="uid://wg2lyoyldpwx" path="res://Assets/Normal_Zombie.png" id="2_n70j1"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_lgns8"]
-size = Vector2(40, 30)
+size = Vector2(83.75, 116.5)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_5hio4"]
-radius = 22.090721
+radius = 486.05
 
-[node name="Zombie" type="CharacterBody2D" unique_id=1778552171]
+[node name="Zombie" type="CharacterBody2D" unique_id=1778552171 groups=["zombie"]]
+scale = Vector2(4, 4)
 script = ExtResource("1_n70j1")
+attack_cooldown = 1.0
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1207604986]
+position = Vector2(-14.999999, -23.999998)
+scale = Vector2(3.234, 4)
 texture = ExtResource("2_n70j1")
+centered = false
 hframes = 4
-vframes = 2
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=821038703]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1740836040]
-position = Vector2(0, -1)
+position = Vector2(24.625, 32.75)
 shape = SubResource("RectangleShape2D_lgns8")
 
 [node name="AggroRange" type="Area2D" parent="." unique_id=1855349660]
+scale = Vector2(4, 4)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="AggroRange" unique_id=1904748932]
-position = Vector2(-1, -1)
+visible = false
+position = Vector2(10, 13)
+scale = Vector2(4, 4)
 shape = SubResource("CircleShape2D_5hio4")
 
 [connection signal="body_entered" from="AggroRange" to="." method="_on_aggro_range_body_entered"]

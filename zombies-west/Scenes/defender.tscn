@@ -1,14 +1,22 @@
 [gd_scene format=3 uid="uid://b57wmrnivwcdn"]
 
 [ext_resource type="Script" uid="uid://bpogoka0yc2ud" path="res://Scenes/Defender.gd" id="1_wgqdj"]
-[ext_resource type="Texture2D" uid="uid://cujmoohyosjmn" path="res://Assets/TOWER_SHEET.png" id="2_47it6"]
+[ext_resource type="Texture2D" uid="uid://b03nymgf3nlxx" path="res://Assets/Full_cowboy_tower.png" id="2_47it6"]
+[ext_resource type="PackedScene" uid="uid://bau4nno1kv8dy" path="res://Scenes/bullet.tscn" id="2_bt8j4"]
 [ext_resource type="Texture2D" uid="uid://cqpb8ldrksfs1" path="res://Assets/GUN_SHEET.png" id="2_wgqdj"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_lgns8"]
-size = Vector2(31.5, 39)
+size = Vector2(44, 60)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_lgns8"]
+radius = 196.06377
 
 [node name="Defender" type="StaticBody2D" unique_id=1980907525 groups=["defender"]]
+scale = Vector2(4.5, 4.5)
 script = ExtResource("1_wgqdj")
+bullet_scene = ExtResource("2_bt8j4")
+max_health = 25
+bullet_damage = 6
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=646333392]
 texture = ExtResource("2_47it6")
@@ -22,5 +30,12 @@ flip_h = true
 hframes = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=476640707]
-position = Vector2(-2.25, 1)
 shape = SubResource("RectangleShape2D_lgns8")
+
+[node name="ShootingRange" type="Area2D" parent="." unique_id=1394898763]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ShootingRange" unique_id=1206997423]
+shape = SubResource("CircleShape2D_lgns8")
+
+[connection signal="body_entered" from="ShootingRange" to="." method="_on_shooting_range_body_entered"]
+[connection signal="body_exited" from="ShootingRange" to="." method="_on_shooting_range_body_exited"]

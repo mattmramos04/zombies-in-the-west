@@ -3,9 +3,20 @@ extends CharacterBody2D
 @export var move_speed: float = 75.0
 @export var attack_damage: int = 15
 @export var attack_cooldown: float = 2.5
+@export var max_health: int = 50
 
+var current_health: int = 50
 var current_target: Node2D = null
 var attack_timer: float = 0.0
+
+func _ready() -> void:
+	current_health = max_health
+
+func take_damage(amount: int) -> void:
+	current_health -= amount
+	# Optional: Flash a color here like you did for the defender
+	if current_health <= 0:
+		queue_free()
 
 func _physics_process(delta: float) -> void:
 	if current_target and is_instance_valid(current_target):
