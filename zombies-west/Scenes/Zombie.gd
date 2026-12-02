@@ -1,36 +1,78 @@
 extends CharacterBody2D
 
-@export var move_speed: float = 75.0
+@onready var health_bar: ProgressBar = $HealthBar
+
+# For zombie separation, stopping them from doing Conga lines
+@export var separation_radius: float = 35.0
+@export var separation_strength: float = 1.8
+ 
+
+@export var move_speed: float = 90.0
 @export var attack_damage: int = 15
-@export var attack_cooldown: float = 2.5
+@export var attack_cooldown: float = 1
+@export var max_health: int = 30
+
+var current_health: int = 30
 
 var current_target: Node2D = null
 var attack_timer: float = 0.0
 
+func _ready() -> void:
+	current_health = max_health
+	health_bar.max_value = max_health
+	health_bar.value = current_health
+
+	add_to_group("zombie")
+
+func take_damage(amount: int) -> void:
+	current_health -= amount
+	health_bar.value = max(current_health, 0)
+
+	if current_health <= 0:
+		queue_free()
+
+
 func _physics_process(delta: float) -> void:
-	if current_target and is_instance_valid(current_target):
-		# We are in melee range of a target, stop moving and attack
+	var nearest_defender = get_nearest_defender()
+
+	if nearest_defender == null:
+		velocity = Vector2.ZERO
+		move_and_slide()
+		return
+
+	var distance = global_position.distance_to(
+		nearest_defender.global_position
+	)
+
+	if distance <= 45.0:
 		velocity = Vector2.ZERO
 		attack_timer += delta
-		
+
 		if attack_timer >= attack_cooldown:
-			if current_target.has_method("take_damage"):
-				current_target.take_damage(attack_damage)
+			if nearest_defender.has_method("take_damage"):
+				nearest_defender.take_damage(attack_damage)
+
+				var game = get_tree().current_scene
+				if game.has_method("add_brains"):
+					game.add_brains(2)
+
+
 			attack_timer = 0.0
 	else:
-		# Not in attack range, find the nearest global defender to walk towards
-		current_target = null
-		attack_timer = 0.0
-		
-		var nearest_defender = get_nearest_defender()
-		if nearest_defender:
-			# Get the normalized directional vector pointing at the closest target
-			var direction = global_position.direction_to(nearest_defender.global_position)
-			velocity = direction * move_speed
-		else:
-			# If all defenders on the map are dead, stop moving (or set to Vector2.RIGHT to march off screen)
-			velocity = Vector2.ZERO
-			
+		attack_timer = attack_cooldown
+		var direction = global_position.direction_to(
+			nearest_defender.global_position
+		)
+
+		var separation = get_separation_force()
+
+		var final_direction = (
+			direction + separation * separation_strength
+		).normalized()
+
+		velocity = final_direction * move_speed
+
+
 	move_and_slide()
 
 # Iterates through all active defenders to find the closest one geometrically
@@ -59,3 +101,20 @@ func _on_aggro_range_body_entered(body: Node2D) -> void:
 func _on_aggro_range_body_exited(body: Node2D) -> void:
 	if body == current_target:
 		current_target = null
+
+func get_separation_force() -> Vector2:
+	var force := Vector2.ZERO
+
+	for other in get_tree().get_nodes_in_group("zombie"):
+		if other == self or not is_instance_valid(other):
+			continue
+
+		var offset = global_position - other.global_position
+		var distance = offset.length()
+
+		if distance > 0.01 and distance < separation_radius:
+			force += offset.normalized() * (
+				1.0 - distance / separation_radius
+			)
+
+	return force.limit_length(1.0)

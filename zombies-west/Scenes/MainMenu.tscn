@@ -71,6 +71,16 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_7w488")
 theme_override_styles/hover = SubResource("StyleBoxFlat_qs43s")
 text = "Play"
 
+[node name="OptionsButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1874742907]
+custom_minimum_size = Vector2(240, 65)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.94509804, 0.827451, 0.6039216, 1)
+theme_override_fonts/font = ExtResource("3_8saeu")
+theme_override_font_sizes/font_size = 51
+theme_override_styles/normal = SubResource("StyleBoxFlat_7w488")
+theme_override_styles/hover = SubResource("StyleBoxFlat_qs43s")
+text = "Options"
+
 [node name="Label" type="Label" parent="." unique_id=1223665306]
 layout_mode = 0
 offset_left = 250.0
@@ -85,3 +95,4 @@ theme_override_font_sizes/font_size = 60
 text = "Zombies In The West"
 
 [connection signal="pressed" from="CenterContainer/VBoxContainer/Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="CenterContainer/VBoxContainer/OptionsButton" to="." method="_on_options_button_pressed"]

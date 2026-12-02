@@ -24,3 +24,12 @@ hframes = 4
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=476640707]
 position = Vector2(-2.25, 1)
 shape = SubResource("RectangleShape2D_lgns8")
+
+[node name="HealthBar" type="ProgressBar" parent="." unique_id=1376880033]
+offset_left = -15.0
+offset_top = -25.0
+offset_right = 14.0
+offset_bottom = -19.0
+max_value = 50.0
+value = 50.0
+show_percentage = false
