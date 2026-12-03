@@ -6,7 +6,6 @@ extends CharacterBody2D
 @export var separation_radius: float = 35.0
 @export var separation_strength: float = 1.8
  
-
 @export var move_speed: float = 90.0
 @export var attack_damage: int = 15
 @export var attack_cooldown: float = 1
@@ -21,6 +20,8 @@ func _ready() -> void:
 	current_health = max_health
 	health_bar.max_value = max_health
 	health_bar.value = current_health
+	
+	$AnimationPlayer.play("walk")
 
 	add_to_group("zombie")
 

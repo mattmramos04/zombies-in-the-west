@@ -34,11 +34,6 @@ layout_mode = 2
 layout_mode = 2
 text = "OPTIONS"
 
-[node name="CheckBox" type="CheckBox" parent="Panel/CenterContainer/VBoxContainer" unique_id=1037820494]
-layout_mode = 2
-button_pressed = true
-text = "Show Controls"
-
 [node name="CheckBox2" type="CheckBox" parent="Panel/CenterContainer/VBoxContainer" unique_id=1307158989]
 layout_mode = 2
 text = "Fullscreen"
@@ -55,7 +50,6 @@ value = 75.0
 layout_mode = 2
 text = "BACK"
 
-[connection signal="toggled" from="Panel/CenterContainer/VBoxContainer/CheckBox" to="." method="_on_check_box_toggled"]
 [connection signal="toggled" from="Panel/CenterContainer/VBoxContainer/CheckBox2" to="." method="_on_check_box_2_toggled"]
 [connection signal="value_changed" from="Panel/CenterContainer/VBoxContainer/HSlider" to="." method="_on_h_slider_value_changed"]
 [connection signal="pressed" from="Panel/CenterContainer/VBoxContainer/Button" to="." method="_on_button_pressed"]

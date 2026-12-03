@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://c1pw8mi6fgugr"]
 
 [ext_resource type="Script" uid="uid://cw8tljrcgv7e3" path="res://Scenes/PauseMenu.gd" id="1_lj4oq"]
+[ext_resource type="PackedScene" uid="uid://ov1gacwcx83k" path="res://Scenes/OptionsMenu.tscn" id="2_qwhev"]
 
 [node name="PauseMenu" type="Control" unique_id=1868171733]
 layout_mode = 3
@@ -35,9 +36,18 @@ layout_mode = 2
 layout_mode = 2
 text = "Resume"
 
+[node name="Options" type="Button" parent="Panel/CenterContainer/VBoxContainer" unique_id=607675004]
+layout_mode = 2
+text = "Options"
+
 [node name="QuitToMenu" type="Button" parent="Panel/CenterContainer/VBoxContainer" unique_id=1856192809]
 layout_mode = 2
 text = "Quit To Menu"
 
+[node name="OptionsMenu" parent="." unique_id=1865025033 instance=ExtResource("2_qwhev")]
+visible = false
+layout_mode = 1
+
 [connection signal="pressed" from="Panel/CenterContainer/VBoxContainer/Resume" to="." method="_on_resume_pressed"]
+[connection signal="pressed" from="Panel/CenterContainer/VBoxContainer/Options" to="." method="_on_options_pressed"]
 [connection signal="pressed" from="Panel/CenterContainer/VBoxContainer/QuitToMenu" to="." method="_on_quit_to_menu_pressed"]

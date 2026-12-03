@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://b57wmrnivwcdn"]
 
 [ext_resource type="Script" uid="uid://bpogoka0yc2ud" path="res://Scenes/Defender.gd" id="1_wgqdj"]
-[ext_resource type="Texture2D" uid="uid://cujmoohyosjmn" path="res://Assets/TOWER_SHEET.png" id="2_47it6"]
+[ext_resource type="Texture2D" uid="uid://chaqthe4wtimj" path="res://Assets/Full_cowboy_tower.png" id="2_47it6"]
 [ext_resource type="Texture2D" uid="uid://cqpb8ldrksfs1" path="res://Assets/GUN_SHEET.png" id="2_wgqdj"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_lgns8"]
@@ -11,6 +11,8 @@ size = Vector2(31.5, 39)
 script = ExtResource("1_wgqdj")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=646333392]
+position = Vector2(-2.999999, -1.3113022e-06)
+scale = Vector2(0.8600001, 0.71999997)
 texture = ExtResource("2_47it6")
 hframes = 4
 
