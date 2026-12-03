@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Zombies West"
-run/main_scene="uid://s7en1s75xuf7"
+run/main_scene="uid://xpg0qkppk8c5"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 

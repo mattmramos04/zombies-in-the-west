@@ -1,6 +1,11 @@
 [gd_scene format=3 uid="uid://bkg32je6u6dpb"]
 
 [ext_resource type="Script" uid="uid://dknc220oded5e" path="res://Scenes/LevelSelect.gd" id="1_chbko"]
+[ext_resource type="Texture2D" uid="uid://bdb0muo022tc0" path="res://Assets/ZombiesLevelSelection.png" id="2_1cx81"]
+[ext_resource type="FontFile" uid="uid://dkb65d05w3sy3" path="res://Assets/Rye-Regular.ttf" id="3_1qomi"]
+[ext_resource type="Texture2D" uid="uid://bk6ufr0irwwnd" path="res://Assets/map_marker1.png" id="4_045ii"]
+[ext_resource type="Texture2D" uid="uid://dlhdmhmx1ylf" path="res://Assets/map_marker3.png" id="5_w36p5"]
+[ext_resource type="Texture2D" uid="uid://2tb62xibr2n2" path="res://Assets/map_marker2.png" id="6_b56eh"]
 
 [node name="LevelSelect" type="Control" unique_id=462642992]
 layout_mode = 3
@@ -11,12 +16,53 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_chbko")
 
-[node name="Button" type="Button" parent="." unique_id=1206663693]
-layout_mode = 0
-offset_left = 535.0
-offset_top = 309.0
-offset_right = 599.0
-offset_bottom = 340.0
-text = "Town 1"
+[node name="ZombiesLevelSelection" type="Sprite2D" parent="." unique_id=1061885300]
+position = Vector2(576, 324)
+scale = Vector2(0.600926, 0.6009259)
+texture = ExtResource("2_1cx81")
 
-[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
+[node name="Level1Button" type="Button" parent="." unique_id=1206663693]
+layout_mode = 0
+offset_left = 697.0
+offset_top = 496.0
+offset_right = 838.0
+offset_bottom = 527.0
+theme_override_fonts/font = ExtResource("3_1qomi")
+text = "Level 1"
+
+[node name="Level2Button" type="Button" parent="." unique_id=1960580911]
+layout_mode = 0
+offset_left = 449.0
+offset_top = 418.0
+offset_right = 590.0
+offset_bottom = 449.0
+theme_override_fonts/font = ExtResource("3_1qomi")
+text = "Level 2"
+
+[node name="Level3Button" type="Button" parent="." unique_id=628808095]
+layout_mode = 0
+offset_left = 140.0
+offset_top = 407.0
+offset_right = 281.0
+offset_bottom = 438.0
+theme_override_fonts/font = ExtResource("3_1qomi")
+text = "Level 3"
+
+[node name="MapMarker1" type="Sprite2D" parent="." unique_id=430415340]
+position = Vector2(769, 452.99997)
+scale = Vector2(0.15873773, 0.15873775)
+texture = ExtResource("4_045ii")
+
+[node name="MapMarker3" type="Sprite2D" parent="." unique_id=1357743981]
+position = Vector2(519, 363)
+scale = Vector2(0.22, 0.22)
+texture = ExtResource("5_w36p5")
+
+[node name="MapMarker2" type="Sprite2D" parent="." unique_id=805156873]
+position = Vector2(207, 357.00006)
+scale = Vector2(0.21739131, 0.2173913)
+texture = ExtResource("6_b56eh")
+
+[connection signal="pressed" from="Level1Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="Level2Button" to="." method="_on_level_2_button_pressed"]
+[connection signal="pressed" from="Level3Button" to="." method="_on_level_3_button_pressed"]

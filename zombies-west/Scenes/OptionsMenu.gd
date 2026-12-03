@@ -6,7 +6,6 @@ extends Control
 @onready var volume_slider = $Panel/CenterContainer/VBoxContainer/HSlider
 
 func _ready() -> void:
-	controls_checkbox.button_pressed = true
 	fullscreen_checkbox.button_pressed = DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN
 
 func _on_check_box_toggled(enabled: bool) -> void:
@@ -26,4 +25,8 @@ func _on_h_slider_value_changed(value: float) -> void:
 	)
 
 func _on_button_pressed() -> void:
+	if get_parent().has_node("Panel"):
+		hide()
+		get_parent().get_node("Panel").show()
+		return
 	get_tree().change_scene_to_file("res://Scenes/MainMenu.tscn")

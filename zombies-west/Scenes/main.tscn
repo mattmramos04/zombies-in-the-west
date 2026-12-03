@@ -165,42 +165,6 @@ offset_bottom = 61.0
 theme_override_fonts/font = ExtResource("8_344ge")
 theme_override_font_sizes/font_size = 30
 
-[node name="UpgradePanel" type="Panel" parent="CanvasLayer" unique_id=804029879]
-visible = false
-offset_left = 101.0
-offset_top = 38.0
-offset_right = 331.0
-offset_bottom = 198.0
-
-[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/UpgradePanel" unique_id=651964813]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-metadata/_edit_use_anchors_ = true
-
-[node name="Label" type="Label" parent="CanvasLayer/UpgradePanel/VBoxContainer" unique_id=293844355]
-layout_mode = 2
-theme_override_fonts/font = ExtResource("8_344ge")
-text = "Brain Pit - Level 1"
-
-[node name="Label2" type="Label" parent="CanvasLayer/UpgradePanel/VBoxContainer" unique_id=2011323226]
-layout_mode = 2
-theme_override_fonts/font = ExtResource("8_344ge")
-text = "+3 Brains/sec"
-
-[node name="Button" type="Button" parent="CanvasLayer/UpgradePanel/VBoxContainer" unique_id=1828591299]
-layout_mode = 2
-theme_override_fonts/font = ExtResource("8_344ge")
-text = "Upgrade - 60 Brains"
-
-[node name="Button2" type="Button" parent="CanvasLayer/UpgradePanel/VBoxContainer" unique_id=1437687106]
-layout_mode = 2
-theme_override_fonts/font = ExtResource("8_344ge")
-text = "Close"
-
 [node name="BrainPit" type="ColorRect" parent="CanvasLayer" unique_id=1082125995]
 offset_top = 66.0
 offset_right = 101.0
@@ -218,6 +182,79 @@ theme_override_font_sizes/font_size = 50
 text = "🧠"
 flat = true
 
+[node name="MutilationHut" type="ColorRect" parent="CanvasLayer" unique_id=1285694409]
+offset_top = 287.0
+offset_right = 101.0
+offset_bottom = 388.0
+color = Color(0.46666667, 0.46666667, 0.46666667, 1)
+
+[node name="BuildingButton" type="Button" parent="CanvasLayer/MutilationHut" unique_id=2111974458]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 50
+text = "🛡️"
+flat = true
+
+[node name="WarShrine" type="ColorRect" parent="CanvasLayer" unique_id=862416421]
+offset_top = 492.0
+offset_right = 101.0
+offset_bottom = 593.0
+color = Color(0.46666667, 0.46666667, 0.46666667, 1)
+
+[node name="BuildingButton" type="Button" parent="CanvasLayer/WarShrine" unique_id=972735764]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 50
+text = "⚔️"
+flat = true
+
+[node name="UpgradePanel" type="Panel" parent="CanvasLayer" unique_id=804029879]
+visible = false
+offset_left = 420.0
+offset_top = 239.0
+offset_right = 770.0
+offset_bottom = 419.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/UpgradePanel" unique_id=651964813]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="CanvasLayer/UpgradePanel/VBoxContainer" unique_id=293844355]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("8_344ge")
+text = "Brain Pit - Level 1"
+
+[node name="Label2" type="Label" parent="CanvasLayer/UpgradePanel/VBoxContainer" unique_id=2011323226]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("8_344ge")
+text = "+3 Brains/sec"
+
+[node name="Button" type="Button" parent="CanvasLayer/UpgradePanel/VBoxContainer" unique_id=1828591299]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_fonts/font = ExtResource("8_344ge")
+text = "Upgrade - 60 Brains"
+
+[node name="Button2" type="Button" parent="CanvasLayer/UpgradePanel/VBoxContainer" unique_id=1437687106]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_fonts/font = ExtResource("8_344ge")
+text = "Close"
+
+[connection signal="pressed" from="CanvasLayer/BrainPit/BuildingButton" to="." method="_on_building_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/MutilationHut/BuildingButton" to="." method="_on_mutation_hut_pressed"]
+[connection signal="pressed" from="CanvasLayer/WarShrine/BuildingButton" to="." method="_on_war_shrine_pressed"]
 [connection signal="pressed" from="CanvasLayer/UpgradePanel/VBoxContainer/Button" to="." method="_on_upgrade_button_pressed"]
 [connection signal="pressed" from="CanvasLayer/UpgradePanel/VBoxContainer/Button2" to="." method="_on_close_button_pressed"]
-[connection signal="pressed" from="CanvasLayer/BrainPit/BuildingButton" to="." method="_on_building_button_pressed"]
