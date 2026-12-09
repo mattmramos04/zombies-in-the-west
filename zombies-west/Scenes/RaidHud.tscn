@@ -101,6 +101,25 @@ toggle_mode = true
 button_group = SubResource("ButtonGroup_units")
 tooltip_text = "Slow, high health"
 
+[node name="LevelIndicator" type="Label" parent="."]
+unique_name_in_owner = true
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -114.0
+offset_top = -48.0
+offset_right = -10.0
+offset_bottom = -10.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("1_rye")
+theme_override_styles/normal = SubResource("StyleBoxFlat_status")
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="Results" type="ColorRect" parent="."]
 unique_name_in_owner = true
 process_mode = 3

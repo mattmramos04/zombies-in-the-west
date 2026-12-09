@@ -51,6 +51,7 @@ var town_building: Node2D
 func _ready() -> void:
 	upgrades = Campaign.starting_upgrades()
 	$CanvasLayer.add_child(raid_hud)
+	raid_hud.get_node("%LevelIndicator").text = "Level %d" % level_number
 	$CanvasLayer.move_child($CanvasLayer/PauseMenu, -1)
 	raid_hud.get_node("%Retry").pressed.connect(_retry_raid)
 	raid_hud.get_node("%LevelSelect").pressed.connect(_open_level_select)
