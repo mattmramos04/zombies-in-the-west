@@ -1,6 +1,7 @@
 extends Control
 
 func _ready() -> void:
+	Campaign.audio.play_menu_music()
 	for level in range(1, Campaign.FINAL_LEVEL + 1):
 		var button: Button = get_node("Level%dButton" % level)
 		button.disabled = not Campaign.is_unlocked(level)

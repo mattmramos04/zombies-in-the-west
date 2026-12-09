@@ -4,11 +4,15 @@ const SAVE_PATH := "user://campaign.cfg"
 const FINAL_LEVEL := 5
 const MAX_UPGRADE_LEVEL := 3
 const DEFAULT_UPGRADES := {"brains": 1, "health": 1, "damage": 1}
+const GameAudio = preload("res://Scenes/GameAudio.gd")
+
+@onready var audio := GameAudio.new()
 
 var cleared_level := 0
 var _upgrades := DEFAULT_UPGRADES.duplicate()
 
 func _ready() -> void:
+	add_child(audio)
 	var save := ConfigFile.new()
 	if save.load(SAVE_PATH) != OK:
 		return

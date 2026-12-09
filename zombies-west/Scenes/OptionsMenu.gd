@@ -3,6 +3,7 @@ extends Control
 
 @onready var fullscreen_checkbox: CheckBox = $Panel/CenterContainer/VBoxContainer/CheckBox2
 @onready var fullscreen_hint: Label = $Panel/CenterContainer/VBoxContainer/FullscreenHint
+@onready var volume_slider: HSlider = $Panel/CenterContainer/VBoxContainer/HSlider
 
 func _ready() -> void:
 	var embedded := Engine.is_embedded_in_editor()
@@ -10,6 +11,7 @@ func _ready() -> void:
 	fullscreen_hint.visible = embedded
 	visibility_changed.connect(_sync_fullscreen_checkbox)
 	_sync_fullscreen_checkbox()
+	volume_slider.set_value_no_signal(Campaign.audio.master_volume_percent)
 
 func _sync_fullscreen_checkbox() -> void:
 	var mode := get_tree().root.mode
@@ -26,10 +28,7 @@ func _on_check_box_2_toggled(enabled: bool) -> void:
 		window.borderless = false
 
 func _on_h_slider_value_changed(value: float) -> void:
-	AudioServer.set_bus_volume_db(
-		AudioServer.get_bus_index("Master"),
-		linear_to_db(value / 100.0)
-	)
+	Campaign.audio.set_master_volume(value)
 
 func _on_button_pressed() -> void:
 	if get_parent().has_node("Panel"):

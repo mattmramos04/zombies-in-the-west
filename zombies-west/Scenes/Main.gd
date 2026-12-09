@@ -49,6 +49,7 @@ var selected_unit := Unit.WALKER
 var town_building: Node2D
 
 func _ready() -> void:
+	Campaign.audio.play_raid_music()
 	upgrades = Campaign.starting_upgrades()
 	$CanvasLayer.add_child(raid_hud)
 	raid_hud.get_node("%LevelIndicator").text = "Level %d" % level_number

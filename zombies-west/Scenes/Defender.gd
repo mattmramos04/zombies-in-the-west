@@ -37,6 +37,7 @@ func _physics_process(delta: float) -> void:
 		if target:
 			if target.has_method("take_damage"):
 				shoot_effect(target)
+				Campaign.audio.play_effect("rifle")
 				target.take_damage(attack_damage)
 				attack_timer = attack_cooldown
 
@@ -74,6 +75,7 @@ func take_damage(amount: int) -> void:
 		die()
 
 func die() -> void:
+	Campaign.audio.play_effect("collapse")
 	var game = get_tree().current_scene
 
 	if game.has_method("add_brains"):

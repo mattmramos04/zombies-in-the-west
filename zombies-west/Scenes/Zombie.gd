@@ -54,6 +54,7 @@ func _physics_process(delta: float) -> void:
 		if attack_timer >= attack_cooldown:
 			if nearest_defender.has_method("take_damage"):
 				nearest_defender.take_damage(attack_damage)
+				Campaign.audio.play_effect("impact")
 
 				var game = get_tree().current_scene
 				if game.has_method("add_brains"):
