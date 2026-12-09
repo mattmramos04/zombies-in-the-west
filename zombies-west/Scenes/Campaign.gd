@@ -33,11 +33,21 @@ func record_win(level: int, raid_upgrades: Dictionary) -> Error:
 	cleared_level = highest_clear
 	for building in _upgrades:
 		_upgrades[building] = maxi(_upgrades[building], raid_upgrades[building])
+	return _write_save(cleared_level, _upgrades)
 
+func reset_campaign() -> Error:
+	var fresh_upgrades := DEFAULT_UPGRADES.duplicate()
+	var result := _write_save(0, fresh_upgrades)
+	if result == OK:
+		cleared_level = 0
+		_upgrades = fresh_upgrades
+	return result
+
+func _write_save(level: int, upgrades: Dictionary) -> Error:
 	var save := ConfigFile.new()
-	save.set_value("campaign", "cleared_level", cleared_level)
-	for building in _upgrades:
-		save.set_value("upgrades", building, _upgrades[building])
+	save.set_value("campaign", "cleared_level", level)
+	for building in upgrades:
+		save.set_value("upgrades", building, upgrades[building])
 	var temp_path := SAVE_PATH + ".tmp"
 	var result := save.save(temp_path)
 	if result != OK:
