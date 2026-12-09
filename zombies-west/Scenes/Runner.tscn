@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://Scenes/zombie.tscn" id="1_zombie"]
+[ext_resource type="Texture2D" path="res://Assets/Bandana_Zombie.png" id="2_runner"]
+
+[node name="Runner" instance=ExtResource("1_zombie")]
+move_speed = 168.0
+attack_damage = 28
+max_health = 15
+animate_walk = false
+
+[node name="Sprite2D" parent="." index="0"]
+texture_filter = 1
+texture = ExtResource("2_runner")
+hframes = 1

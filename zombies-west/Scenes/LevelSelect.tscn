@@ -48,6 +48,26 @@ offset_bottom = 438.0
 theme_override_fonts/font = ExtResource("3_1qomi")
 text = "Level 3"
 
+[node name="Level4Button" type="Button" parent="."]
+layout_mode = 0
+offset_left = 181.0
+offset_top = 251.0
+offset_right = 322.0
+offset_bottom = 282.0
+tooltip_text = "Level 4: Rail Depot, Nevada"
+theme_override_fonts/font = ExtResource("3_1qomi")
+text = "Level 4"
+
+[node name="Level5Button" type="Button" parent="."]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 197.0
+offset_right = 156.0
+offset_bottom = 228.0
+tooltip_text = "Level 5: Frontier Fort, Northern California"
+theme_override_fonts/font = ExtResource("3_1qomi")
+text = "Level 5"
+
 [node name="MapMarker1" type="Sprite2D" parent="." unique_id=430415340]
 position = Vector2(769, 452.99997)
 scale = Vector2(0.15873773, 0.15873775)
@@ -63,6 +83,18 @@ position = Vector2(207, 357.00006)
 scale = Vector2(0.21739131, 0.2173913)
 texture = ExtResource("6_b56eh")
 
+[node name="MapMarker4" type="Sprite2D" parent="."]
+position = Vector2(252, 209)
+scale = Vector2(0.15873773, 0.15873775)
+texture = ExtResource("4_045ii")
+
+[node name="MapMarker5" type="Sprite2D" parent="."]
+position = Vector2(86, 155)
+scale = Vector2(0.18, 0.18)
+texture = ExtResource("5_w36p5")
+
 [connection signal="pressed" from="Level1Button" to="." method="_on_button_pressed"]
 [connection signal="pressed" from="Level2Button" to="." method="_on_level_2_button_pressed"]
 [connection signal="pressed" from="Level3Button" to="." method="_on_level_3_button_pressed"]
+[connection signal="pressed" from="Level4Button" to="." method="_on_level_4_button_pressed"]
+[connection signal="pressed" from="Level5Button" to="." method="_on_level_5_button_pressed"]

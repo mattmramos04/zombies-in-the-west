@@ -38,6 +38,11 @@ text = "OPTIONS"
 layout_mode = 2
 text = "Fullscreen"
 
+[node name="FullscreenHint" type="Label" parent="Panel/CenterContainer/VBoxContainer"]
+visible = false
+layout_mode = 2
+text = "Disable Embed Game on Next Play to use fullscreen."
+
 [node name="Label2" type="Label" parent="Panel/CenterContainer/VBoxContainer" unique_id=862145482]
 layout_mode = 2
 text = "Volume"

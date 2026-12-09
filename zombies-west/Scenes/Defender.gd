@@ -4,6 +4,7 @@ extends StaticBody2D
 @export var attack_damage: int = 5
 @export var attack_range: float = 250.0
 @export var attack_cooldown: float = 1.0
+@export var zombie_attack_radius: float = 45.0
 
 var current_health: int
 var attack_timer: float = 0.0
@@ -12,11 +13,20 @@ var attack_timer: float = 0.0
 @onready var health_bar: ProgressBar = $HealthBar
 
 func _ready() -> void:
+	_reset_health()
+	add_to_group("defender")
+	set_physics_process(attack_damage > 0)
+
+func configure_stats(health: int, damage: int) -> void:
+	max_health = health
+	attack_damage = damage
+	_reset_health()
+	set_physics_process(attack_damage > 0)
+
+func _reset_health() -> void:
 	current_health = max_health
 	health_bar.max_value = max_health
 	health_bar.value = current_health
-
-	add_to_group("defender")
 
 func _physics_process(delta: float) -> void:
 	attack_timer -= delta
@@ -47,6 +57,8 @@ func get_nearest_zombie() -> Node2D:
 	return nearest
 
 func take_damage(amount: int) -> void:
+	if is_queued_for_deletion():
+		return
 	current_health -= amount
 	health_bar.value = max(current_health, 0)
 

@@ -1,0 +1,154 @@
+[gd_scene format=3]
+
+[ext_resource type="FontFile" path="res://Assets/Rye-Regular.ttf" id="1_rye"]
+
+[sub_resource type="ButtonGroup" id="ButtonGroup_units"]
+resource_local_to_scene = true
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_status"]
+content_margin_left = 12.0
+content_margin_top = 7.0
+content_margin_right = 12.0
+content_margin_bottom = 7.0
+bg_color = Color(0.16, 0.10, 0.06, 0.9)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_result"]
+content_margin_left = 32.0
+content_margin_top = 24.0
+content_margin_right = 32.0
+content_margin_bottom = 24.0
+bg_color = Color(0.16, 0.10, 0.06, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.75, 0.54, 0.31, 1)
+
+[node name="RaidHud" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="RaidStatus" type="Label" parent="."]
+unique_name_in_owner = true
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -376.0
+offset_top = 8.0
+offset_right = -8.0
+grow_horizontal = 0
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("1_rye")
+theme_override_styles/normal = SubResource("StyleBoxFlat_status")
+horizontal_alignment = 1
+
+[node name="Notice" type="Label" parent="."]
+unique_name_in_owner = true
+visible = false
+offset_left = 122.0
+offset_top = 62.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.86, 0.63, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_status")
+text = "Not enough Brains"
+
+[node name="NoticeTimer" type="Timer" parent="."]
+unique_name_in_owner = true
+wait_time = 1.5
+one_shot = true
+
+[node name="Units" type="PanelContainer" parent="."]
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -222.0
+offset_top = -66.0
+offset_right = 222.0
+offset_bottom = -10.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_status")
+
+[node name="Choices" type="HBoxContainer" parent="Units"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 8
+
+[node name="Walker" type="Button" parent="Units/Choices"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+toggle_mode = true
+button_pressed = true
+button_group = SubResource("ButtonGroup_units")
+tooltip_text = "Balanced speed, health, and damage"
+
+[node name="Runner" type="Button" parent="Units/Choices"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+toggle_mode = true
+button_group = SubResource("ButtonGroup_units")
+tooltip_text = "Very fast, low health, high damage"
+
+[node name="Grunt" type="Button" parent="Units/Choices"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+toggle_mode = true
+button_group = SubResource("ButtonGroup_units")
+tooltip_text = "Slow, high health"
+
+[node name="Results" type="ColorRect" parent="."]
+unique_name_in_owner = true
+process_mode = 3
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.10, 0.06, 0.03, 0.70)
+
+[node name="Center" type="CenterContainer" parent="Results"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Card" type="PanelContainer" parent="Results/Center"]
+custom_minimum_size = Vector2(510, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_result")
+
+[node name="Actions" type="VBoxContainer" parent="Results/Center/Card"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="ResultTitle" type="Label" parent="Results/Center/Card/Actions"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.86, 0.63, 1)
+theme_override_fonts/font = ExtResource("1_rye")
+theme_override_font_sizes/font_size = 34
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="ResultDetail" type="Label" parent="Results/Center/Card/Actions"]
+unique_name_in_owner = true
+layout_mode = 2
+horizontal_alignment = 1
+
+[node name="NextLevel" type="Button" parent="Results/Center/Card/Actions"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Next Level"
+
+[node name="Retry" type="Button" parent="Results/Center/Card/Actions"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Retry"
+
+[node name="LevelSelect" type="Button" parent="Results/Center/Card/Actions"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Level Select"

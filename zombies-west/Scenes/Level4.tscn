@@ -1,0 +1,49 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://Scenes/Level3.tscn" id="1_base"]
+
+[node name="Main" instance=ExtResource("1_base")]
+raid_duration = 135.0
+tower_health = 70
+tower_damage = 8
+level_number = 4
+next_level = "res://Scenes/Level5.tscn"
+
+[node name="Defender" parent="." index="1"]
+position = Vector2(590, 480)
+
+[node name="Defender12" parent="." index="2"]
+position = Vector2(765, 480)
+
+[node name="Defender9" parent="." index="3"]
+position = Vector2(820, 534)
+
+[node name="Defender13" parent="." index="4"]
+position = Vector2(825, 431)
+
+[node name="Defender10" parent="." index="5"]
+position = Vector2(890, 480)
+
+[node name="Defender11" parent="." index="6"]
+position = Vector2(960, 535)
+
+[node name="Defender8" parent="." index="7"]
+position = Vector2(960, 430)
+
+[node name="Defender2" parent="." index="8"]
+position = Vector2(775, 320)
+
+[node name="Defender3" parent="." index="9"]
+position = Vector2(840, 272)
+
+[node name="Defender5" parent="." index="10"]
+position = Vector2(900, 314)
+
+[node name="Defender6" parent="." index="11"]
+position = Vector2(975, 275)
+
+[node name="Defender7" parent="." index="12"]
+position = Vector2(910, 156)
+
+[node name="Defender4" parent="." index="13"]
+position = Vector2(985, 136)
