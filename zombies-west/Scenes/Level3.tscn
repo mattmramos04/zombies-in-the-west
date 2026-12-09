@@ -12,6 +12,11 @@
 [node name="Main" type="Node2D" unique_id=1888396042]
 script = ExtResource("1_cp0jt")
 zombie_scene = ExtResource("2_p6pjf")
+raid_duration = 150.0
+tower_health = 56
+tower_damage = 6
+level_number = 3
+next_level = "res://Scenes/Level4.tscn"
 
 [node name="Background" type="Sprite2D" parent="." unique_id=1702397053]
 position = Vector2(607, 330)
@@ -65,91 +70,91 @@ scale = Vector2(0.15758753, 1)
 texture = ExtResource("5_ncjpd")
 
 [node name="Defender" parent="." unique_id=1980907525 instance=ExtResource("6_ffsx8")]
-position = Vector2(774, 305)
+position = Vector2(640, 555)
 max_health = null
 attack_damage = null
 attack_range = null
 attack_cooldown = null
 
 [node name="Defender12" parent="." unique_id=808190794 instance=ExtResource("6_ffsx8")]
-position = Vector2(876, 72)
+position = Vector2(715, 115)
 max_health = null
 attack_damage = null
 attack_range = null
 attack_cooldown = null
 
 [node name="Defender9" parent="." unique_id=620899111 instance=ExtResource("6_ffsx8")]
-position = Vector2(821, 558)
+position = Vector2(730, 465)
 max_health = null
 attack_damage = null
 attack_range = null
 attack_cooldown = null
 
 [node name="Defender13" parent="." unique_id=998020008 instance=ExtResource("6_ffsx8")]
-position = Vector2(706, 420)
+position = Vector2(650, 290)
 max_health = null
 attack_damage = null
 attack_range = null
 attack_cooldown = null
 
 [node name="Defender10" parent="." unique_id=469974249 instance=ExtResource("6_ffsx8")]
-position = Vector2(864, 312)
+position = Vector2(805, 260)
 max_health = null
 attack_damage = null
 attack_range = null
 attack_cooldown = null
 
 [node name="Defender11" parent="." unique_id=1327727935 instance=ExtResource("6_ffsx8")]
-position = Vector2(862, 237)
+position = Vector2(855, 105)
 max_health = null
 attack_damage = null
 attack_range = null
 attack_cooldown = null
 
 [node name="Defender8" parent="." unique_id=751156391 instance=ExtResource("6_ffsx8")]
-position = Vector2(778, 242)
+position = Vector2(760, 188)
 max_health = null
 attack_damage = null
 attack_range = null
 attack_cooldown = null
 
 [node name="Defender2" parent="." unique_id=1255811940 instance=ExtResource("6_ffsx8")]
-position = Vector2(690, 133)
+position = Vector2(925, 170)
 max_health = null
 attack_damage = null
 attack_range = null
 attack_cooldown = null
 
 [node name="Defender3" parent="." unique_id=1719577752 instance=ExtResource("6_ffsx8")]
-position = Vector2(677, 517)
+position = Vector2(840, 415)
 max_health = null
 attack_damage = null
 attack_range = null
 attack_cooldown = null
 
 [node name="Defender5" parent="." unique_id=174512267 instance=ExtResource("6_ffsx8")]
-position = Vector2(928, 509)
+position = Vector2(915, 345)
 max_health = null
 attack_damage = null
 attack_range = null
 attack_cooldown = null
 
 [node name="Defender6" parent="." unique_id=638392936 instance=ExtResource("6_ffsx8")]
-position = Vector2(969, 388)
+position = Vector2(980, 260)
 max_health = null
 attack_damage = null
 attack_range = null
 attack_cooldown = null
 
 [node name="Defender7" parent="." unique_id=1097480018 instance=ExtResource("6_ffsx8")]
-position = Vector2(987, 228)
+position = Vector2(1010, 377)
 max_health = null
 attack_damage = null
 attack_range = null
 attack_cooldown = null
 
 [node name="Defender4" parent="." unique_id=276194130 instance=ExtResource("6_ffsx8")]
-position = Vector2(823, 275)
+position = Vector2(1000, 470)
 max_health = null
 attack_damage = null
 attack_range = null

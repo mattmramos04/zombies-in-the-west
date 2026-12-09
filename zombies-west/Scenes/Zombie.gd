@@ -10,6 +10,7 @@ extends CharacterBody2D
 @export var attack_damage: int = 15
 @export var attack_cooldown: float = 1
 @export var max_health: int = 30
+@export var animate_walk: bool = true
 
 var current_health: int = 30
 
@@ -21,7 +22,8 @@ func _ready() -> void:
 	health_bar.max_value = max_health
 	health_bar.value = current_health
 	
-	$AnimationPlayer.play("walk")
+	if animate_walk:
+		$AnimationPlayer.play("walk")
 
 	add_to_group("zombie")
 
@@ -45,13 +47,14 @@ func _physics_process(delta: float) -> void:
 		nearest_defender.global_position
 	)
 
-	if distance <= 45.0:
+	if distance <= nearest_defender.zombie_attack_radius:
 		velocity = Vector2.ZERO
 		attack_timer += delta
 
 		if attack_timer >= attack_cooldown:
 			if nearest_defender.has_method("take_damage"):
 				nearest_defender.take_damage(attack_damage)
+				Campaign.audio.play_effect("impact")
 
 				var game = get_tree().current_scene
 				if game.has_method("add_brains"):
@@ -86,6 +89,8 @@ func get_nearest_defender() -> Node2D:
 	var min_dist: float = INF
 	
 	for defender in defenders:
+		if defender.is_queued_for_deletion():
+			continue
 		# distance_squared_to is computationally cheaper than distance_to because it avoids a square root calculation
 		var dist = global_position.distance_squared_to(defender.global_position)
 		if dist < min_dist:

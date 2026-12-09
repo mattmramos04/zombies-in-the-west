@@ -12,6 +12,11 @@
 [node name="Main" type="Node2D" unique_id=1888396042]
 script = ExtResource("1_p4u3k")
 zombie_scene = ExtResource("2_70df5")
+raid_duration = 185.0
+tower_health = 42
+tower_damage = 4
+level_number = 2
+next_level = "res://Scenes/Level3.tscn"
 
 [node name="Background" type="Sprite2D" parent="." unique_id=1702397053]
 position = Vector2(607, 330)

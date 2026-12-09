@@ -14,10 +14,10 @@ func _on_quit_to_menu_pressed() -> void:
 
 func _unhandled_key_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel"):
-		print("ESC DETECTED")
 		if visible:
-			get_tree().paused = false
-			hide()
+			_on_resume_pressed()
+			$OptionsMenu.hide()
+			$Panel.show()
 		else:
 			show()
 			get_tree().paused = true
